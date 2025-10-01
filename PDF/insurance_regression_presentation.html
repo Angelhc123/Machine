@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto ML - Regresión de Seguros Médicos - Versión 1</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', serif;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20mm;
+            background-color: white;
+            color: black;
+            line-height: 1.6;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #28a745;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #28a745;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        h2 {
+            color: #28a745;
+            font-size: 22px;
+            border-bottom: 2px solid #28a745;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        
+        h3 {
+            color: #155724;
+            font-size: 18px;
+            margin-top: 25px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+            font-style: italic;
+        }
+        
+        .code-block {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+        }
+        
+        .results-box {
+            background-color: #f0fff4;
+            border: 1px solid #b3ffcc;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .image-container {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            border: 2px dashed #ccc;
+            background-color: #fafafa;
+        }
+        
+        .image-placeholder {
+            width: 100%;
+            height: 300px;
+            background-color: #e9ecef;
+            border: 1px solid #dee2e6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            font-style: italic;
+            margin: 10px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ccc;
+            color: #666;
+            font-size: 12px;
+        }
+        
+        @media print {
+            body {
+                margin: 0;
+                padding: 15mm;
+            }
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Proyecto de Machine Learning</h1>
+        <div class="subtitle">Regresión de Seguros Médicos - Versión 1</div>
+        <div class="subtitle">Exploración Inicial del Dataset</div>
+        <div class="subtitle" style="margin-top: 15px; font-weight: bold; color: #28a745;">
+            Integrante: Angel Gadiel Hernandez Cruz
+        </div>
+    </div>
+
+    <h2>1. Información del Proyecto</h2>
+    <p><strong>Objetivo:</strong> Predecir el costo del seguro médico basándose en características como edad, sexo, IMC, número de hijos, si fuma y región.</p>
+    <p><strong>Tipo de Problema:</strong> Regresión (predicción de valor continuo - costos en dólares)</p>
+    <p><strong>Dataset:</strong> Medical Insurance Cost Dataset</p>
+
+    <h2>2. Estructura del Dataset</h2>
+    
+    <h3>2.1 Primeras 5 filas del dataset</h3>
+    <div class="code-block">
+insurance.head()
+    </div>
+    
+    <div class="results-box">
+        <table>
+            <tr>
+                <th>age</th>
+                <th>sex</th>
+                <th>bmi</th>
+                <th>children</th>
+                <th>smoker</th>
+                <th>region</th>
+                <th>charges</th>
+            </tr>
+            <tr><td>19</td><td>female</td><td>27.9</td><td>0</td><td>yes</td><td>southwest</td><td>16884.924</td></tr>
+            <tr><td>18</td><td>male</td><td>33.77</td><td>1</td><td>no</td><td>southeast</td><td>1725.5523</td></tr>
+            <tr><td>28</td><td>male</td><td>33.0</td><td>3</td><td>no</td><td>southeast</td><td>4449.462</td></tr>
+            <tr><td>33</td><td>male</td><td>22.705</td><td>0</td><td>no</td><td>northwest</td><td>21984.47061</td></tr>
+            <tr><td>32</td><td>male</td><td>28.88</td><td>0</td><td>no</td><td>northwest</td><td>3866.8552</td></tr>
+        </table>
+    </div>
+
+    <h3>2.2 Información del Dataset</h3>
+    <div class="code-block">
+insurance.info()
+    </div>
+    
+    <div class="results-box">
+        <p><strong>Dataset Information:</strong></p>
+        <ul>
+            <li>RangeIndex: 1338 entries, 0 to 1337</li>
+            <li>Data columns (total 7 columns):</li>
+            <li>age: 1338 non-null int64</li>
+            <li>sex: 1338 non-null object</li>
+            <li>bmi: 1338 non-null float64</li>
+            <li>children: 1338 non-null int64</li>
+            <li>smoker: 1338 non-null object</li>
+            <li>region: 1338 non-null object</li>
+            <li>charges: 1338 non-null float64</li>
+        </ul>
+        <p><strong>Observación:</strong> No hay valores faltantes en este dataset. Perfecto para análisis directo.</p>
+    </div>
+
+    <h3>2.3 Análisis de Variables Categóricas</h3>
+    <div class="code-block">
+insurance["sex"].value_counts()
+insurance["smoker"].value_counts()
+insurance["region"].value_counts()
+    </div>
+    
+    <div class="results-box">
+        <table>
+            <tr><th>Variable</th><th>Valor</th><th>Count</th><th>Percentage</th></tr>
+            <tr><td rowspan="2">sex</td><td>male</td><td>676</td><td>50.5%</td></tr>
+            <tr><td>female</td><td>662</td><td>49.5%</td></tr>
+            <tr><td rowspan="2">smoker</td><td>no</td><td>1064</td><td>79.5%</td></tr>
+            <tr><td>yes</td><td>274</td><td>20.5%</td></tr>
+            <tr><td rowspan="4">region</td><td>southeast</td><td>364</td><td>27.2%</td></tr>
+            <tr><td>southwest</td><td>325</td><td>24.3%</td></tr>
+            <tr><td>northwest</td><td>325</td><td>24.3%</td></tr>
+            <tr><td>northeast</td><td>324</td><td>24.2%</td></tr>
+        </table>
+        <p><strong>Observación:</strong> Distribución equilibrada en sexo y región. Mayoría de no fumadores (79.5%).</p>
+    </div>
+
+    <h2>3. Estadísticas Descriptivas</h2>
+    
+    <h3>3.1 Análisis Descriptivo</h3>
+    <div class="code-block">
+insurance.describe()
+    </div>
+    
+    <div class="results-box">
+        <table>
+            <tr><th>Estadística</th><th>age</th><th>bmi</th><th>children</th><th>charges</th></tr>
+            <tr><td>count</td><td>1338.0</td><td>1338.0</td><td>1338.0</td><td>1338.0</td></tr>
+            <tr><td>mean</td><td>39.2</td><td>30.7</td><td>1.1</td><td>13270.4</td></tr>
+            <tr><td>std</td><td>14.0</td><td>6.1</td><td>1.2</td><td>12110.0</td></tr>
+            <tr><td>min</td><td>18.0</td><td>15.96</td><td>0.0</td><td>1121.9</td></tr>
+            <tr><td>25%</td><td>27.0</td><td>26.3</td><td>0.0</td><td>4740.3</td></tr>
+            <tr><td>50%</td><td>39.0</td><td>30.4</td><td>1.0</td><td>9382.0</td></tr>
+            <tr><td>75%</td><td>51.0</td><td>34.7</td><td>2.0</td><td>16639.9</td></tr>
+            <tr><td>max</td><td>64.0</td><td>53.13</td><td>5.0</td><td>63770.4</td></tr>
+        </table>
+        <p><strong>Observaciones Clave:</strong></p>
+        <ul>
+            <li>El costo de seguros va desde $1,121 hasta $63,770 con una media de $13,270</li>
+            <li>Se observa una gran variabilidad en los costos (desviación estándar alta)</li>
+            <li>Edad promedio: 39.2 años (rango 18-64)</li>
+            <li>BMI promedio: 30.7 (sobrepeso según OMS)</li>
+            <li>Promedio de hijos: 1.1</li>
+        </ul>
+    </div>
+
+    <h2>4. Visualización de Distribuciones</h2>
+    
+    <h3>4.1 Histogramas de Variables</h3>
+    <div class="code-block">
+insurance.hist(bins=50, figsize=(12, 8))
+plt.show()
+    </div>
+    
+    <div class="image-container">
+        <div class="image-placeholder">
+            <div>
+                <strong>Histogramas del Dataset de Seguros Médicos</strong><br>
+                Imagen esperada: Gráfico de 2x3 con histogramas de:<br>
+                • Age: Distribución uniforme entre 18-64 años<br>
+                • BMI: Distribución aproximadamente normal (centro ~30)<br>
+                • Children: Mayoría tiene 0-2 hijos, pocos con 3-5<br>
+                • Charges: Distribución con sesgo hacia la derecha (cola pesada)<br>
+                <br>
+                <strong>Patrones Esperados:</strong><br>
+                - Charges muestra distribución bimodal (fumadores vs no fumadores)<br>
+                - BMI sigue distribución normal<br>
+                - Age distribuido uniformemente<br>
+                - Children concentrado en valores bajos
+            </div>
+        </div>
+        <p><em>Nota: Esta imagen se generará al ejecutar el código Python correspondiente</em></p>
+    </div>
+
+    <h2>5. Interpretación de Resultados - Versión 1</h2>
+    
+    <div class="results-box">
+        <h3>Hallazgos Principales:</h3>
+        <ul>
+            <li><strong>Calidad de Datos:</strong> Dataset limpio sin valores faltantes</li>
+            <li><strong>Variable Objetivo:</strong> Charges muestra gran variabilidad ($1K - $64K)</li>
+            <li><strong>Variables Categóricas:</strong> Distribución equilibrada excepto smoker (20.5% fumadores)</li>
+            <li><strong>Variables Numéricas:</strong> Age uniforme, BMI normal, Children sesgado hacia valores bajos</li>
+        </ul>
+        
+        <h3>Insights Preliminares:</h3>
+        <ul>
+            <li><strong>Distribución de Costos:</strong> Sugiere posible segmentación por grupos (fumadores/no fumadores)</li>
+            <li><strong>Factores de Riesgo:</strong> Edad, BMI y hábito de fumar probablemente son predictores importantes</li>
+            <li><strong>Variabilidad Regional:</strong> Distribución uniforme entre regiones</li>
+        </ul>
+        
+        <h3>Próximos Pasos (No incluidos en Versión 1):</h3>
+        <ul>
+            <li>Análisis exploratorio profundo con scatter plots</li>
+            <li>Análisis de correlaciones entre variables</li>
+            <li>Creación de nuevas características (feature engineering)</li>
+            <li>División estratificada del dataset</li>
+            <li>Selección y entrenamiento de modelos de regresión</li>
+            <li>Evaluación con métricas de regresión (RMSE, MAE, R²)</li>
+        </ul>
+    </div>
+
+    <h2>6. Comparación de Variables Clave</h2>
+    
+    <div class="results-box">
+        <table>
+            <tr><th>Aspecto</th><th>Característica</th><th>Impacto Esperado</th></tr>
+            <tr><td>Edad</td><td>18-64 años, distribución uniforme</td><td>Alto - mayor edad, mayor riesgo</td></tr>
+            <tr><td>BMI</td><td>15.96-53.13, promedio 30.7</td><td>Alto - sobrepeso aumenta costos</td></tr>
+            <tr><td>Fumador</td><td>20.5% fumadores</td><td>Muy Alto - factor de riesgo principal</td></tr>
+            <tr><td>Hijos</td><td>0-5, promedio 1.1</td><td>Medio - más dependientes, más costos</td></tr>
+            <tr><td>Sexo</td><td>50.5% hombres, 49.5% mujeres</td><td>Medio - diferencias en riesgos de salud</td></tr>
+            <tr><td>Región</td><td>Distribución uniforme</td><td>Bajo - diferencias geográficas menores</td></tr>
+        </table>
+    </div>
+
+    <div class="footer">
+        <p>Proyecto de Machine Learning - Regresión de Seguros Médicos | Versión 1 - Exploración Inicial</p>
+        <p>Dataset: Medical Insurance Cost | Total de muestras: 1,338 | Rango de costos: $1,121 - $63,770</p>
+    </div>
+</body>
+</html>
